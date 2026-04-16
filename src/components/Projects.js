@@ -1,9 +1,8 @@
-import { Container, Row, Col, Tab, Nav } from "react-bootstrap";
+import { Container, Row, Col } from "react-bootstrap";
 import { ProjectCard } from "./ProjectCard";
-import IMS1 from "../assets/img/IMS-1.jpeg";
-//import IMS2 from "../assets/img/splash.jpg";
-//import IMS3 from "../assets/img/IMS-3.png";
-import IMS4 from "../assets/img/IMS-website.jpeg";
+import projImg1 from "../assets/img/project-img1.png";
+import projImg2 from "../assets/img/project-img2.png";
+import projImg3 from "../assets/img/project-img3.png";
 import colorSharp2 from "../assets/img/color-sharp2.png";
 import 'animate.css';
 import TrackVisibility from 'react-on-screen';
@@ -12,40 +11,37 @@ export const Projects = () => {
 
   const projects = [
     {
-      title: "IMS Version 1.0",
-      description: "Website & Software",
-      imgUrl: IMS1,
-      href: "https://github.com/Jayachandra5/IMS-Version-1.0"
+      title: "Portfolio Website",
+      description: "React • Responsive UI",
+      imgUrl: projImg1,
+      href: "/"
     },
     {
-      title: "IMS Version 2.0",
-      description: "Website & Software",
-      imgUrl: IMS4,
-      href: "https://ims.unaux.com/contribute-2/"
+      title: "Cyber Safety Tips",
+      description: "Cybersecurity awareness page",
+      imgUrl: projImg2,
+      href: "/cybersecurity-awareness"
     },
     {
-      title: "IMS Version 3.0",
-      description: "Website & Software",
-      imgUrl: IMS1,
-      href: "https://ims.unaux.com/features/"
+      title: "Contact Page",
+      description: "Accessible contact form",
+      imgUrl: projImg3,
+      href: "/contact-us"
     },
     {
-      title: "IMS Website",
-      description: "For Downloding & Product Demo",
-      imgUrl: IMS4,
-      href: "https://ims.unaux.com/"
+      title: "JavaScript UI Components",
+      description: "Reusable UI patterns (in progress)",
+      imgUrl: projImg1,
     },
     {
-      title: "Personal Website",
-      description: "This Website",
-      imgUrl: IMS1,
-      href: "https://github.com/Jayachandra5/IMS-Version-1.0"
+      title: "Python Utilities",
+      description: "Small scripts and automations (in progress)",
+      imgUrl: projImg2,
     },
     {
-      title: "Text Editor",
-      description: "Design & Development",
-      imgUrl: IMS4,
-      href: "https://github.com/Jayachandra5/Text-Editor-"
+      title: "SQL Practice Projects",
+      description: "Queries, schema design, and analysis (in progress)",
+      imgUrl: projImg3,
     },
   ];
 
@@ -53,47 +49,22 @@ export const Projects = () => {
     <section className="project" id="projects">
       <Container>
         <Row>
-          <Col size={12}>
+          <Col xs={12}>
             <TrackVisibility>
               {({ isVisible }) =>
               <div className={isVisible ? "animate__animated animate__fadeIn": ""}>
                 <h2>Projects</h2>
-                <p>I have created and developed of a Real-Time Software called the Inventory Management System, Which is Copyrighted under my name.</p>
-                <Tab.Container id="projects-tabs" defaultActiveKey="first">
-                  <Nav variant="pills" className="nav-pills mb-5 justify-content-center align-items-center" id="pills-tab">
-                    <Nav.Item>
-                      <Nav.Link eventKey="first">Tab 1</Nav.Link>
-                    </Nav.Item>
-                    <Nav.Item>
-                      <Nav.Link eventKey="second">Tab 2</Nav.Link>
-                    </Nav.Item>
-                    <Nav.Item>
-                      <Nav.Link eventKey="third">Tab 3</Nav.Link>
-                    </Nav.Item>
-                  </Nav>
-                  <Tab.Content id="slideInUp" className={isVisible ? "animate__animated animate__slideInUp" : ""}>
-                    <Tab.Pane eventKey="first">
-                      <Row>
-                        {
-                          projects.map((project, index) => {
-                            return (
-                              <ProjectCard
-                                key={index}
-                                {...project}
-                                />
-                            )
-                          })
-                        }
-                      </Row>
-                    </Tab.Pane>
-                    <Tab.Pane eventKey="section">
-                      <p>  </p>
-                    </Tab.Pane>
-                    <Tab.Pane eventKey="third">
-                      <p>  </p>
-                    </Tab.Pane>
-                  </Tab.Content>
-                </Tab.Container>
+                <p>A mix of portfolio features and practice projects. More links will be added as I publish work.</p>
+                <Row>
+                  {
+                    projects.map((project, index) => (
+                      <ProjectCard
+                        key={index}
+                        {...project}
+                        />
+                    ))
+                  }
+                </Row>
               </div>}
             </TrackVisibility>
           </Col>

@@ -1,26 +1,20 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
-import logo from '../assets/img/logo.svg';
-import navIcon1 from '../assets/img/nav-icon1.svg';
-import navIcon2 from '../assets/img/nav-icon2.svg';
-import navIcon3 from '../assets/img/nav-icon3.svg';
 import { HashLink } from 'react-router-hash-link';
-import {
-  BrowserRouter as Router
-} from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import logo from '../assets/img/logo.svg';
 
 export const NavBar = () => {
 
   const [activeLink, setActiveLink] = useState('home');
   const [scrolled, setScrolled] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 50);
     }
 
     window.addEventListener("scroll", onScroll);
@@ -28,39 +22,131 @@ export const NavBar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, [])
 
+  useEffect(() => {
+    if (location.pathname === "/about-us") return setActiveLink("about-us");
+    if (location.pathname === "/contact-us") return setActiveLink("contact-us");
+    if (location.pathname === "/cybersecurity-awareness") return setActiveLink("cybersecurity-awareness");
+    if (location.pathname !== "/") return setActiveLink("");
+
+    switch (location.hash) {
+      case "#skills":
+        setActiveLink("skills");
+        break;
+      case "#projects":
+        setActiveLink("projects");
+        break;
+      case "#connect":
+        setActiveLink("connect");
+        break;
+      default:
+        setActiveLink("home");
+    }
+  }, [location.pathname, location.hash]);
+
   const onUpdateActiveLink = (value) => {
     setActiveLink(value);
   }
 
+  const handleNavSelection = (value) => {
+    onUpdateActiveLink(value);
+    if (window.innerWidth < 992) {
+      setExpanded(false);
+    }
+  }
+
   return (
-    <Router>
-      <Navbar expand="md" className={scrolled ? "scrolled" : ""}>
-        <Container>
-          <Navbar.Brand href="/">
-            <img src={logo} alt="Logo" />
-          </Navbar.Brand>
-          <Navbar.Toggle aria-controls="basic-navbar-nav">
-            <span className="navbar-toggler-icon"></span>
-          </Navbar.Toggle>
-          <Navbar.Collapse id="basic-navbar-nav">
-            <Nav className="ms-auto">
-              <Nav.Link href="#home" className={activeLink === 'home' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('home')}>Home</Nav.Link>
-              <Nav.Link href="#skills" className={activeLink === 'skills' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('skills')}>Skills</Nav.Link>
-              <Nav.Link href="#projects" className={activeLink === 'projects' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('projects')}>Projects</Nav.Link>
-            </Nav>
-            <span className="navbar-text">
-              <div className="social-icon">
-                <a href="https://www.linkedin.com/in/jayachandra-kothamasu-083a721a0/"><img src={navIcon1} alt="" /></a>
-                <a href="https://github.com/Jayachandra5"><img src={navIcon2} alt="" /></a>
-                <a href="https://www.instagram.com/the_jayachandra/?igshid=ZDdkNTZiNTM%3D"><img src={navIcon3} alt="" /></a>
-              </div>
-              <HashLink to='#connect'>
-                <button className="vvd"><span>Let’s Connect</span></button>
-              </HashLink>
-            </span>
-          </Navbar.Collapse>
-        </Container>
-      </Navbar>
-    </Router>
+    <Navbar
+      expand="lg"
+      expanded={expanded}
+      onToggle={(nextExpanded) => setExpanded(nextExpanded)}
+      className={scrolled ? "scrolled" : ""}
+    >
+      <Container>
+        <Navbar.Brand as={NavLink} to="/" end>
+          <img src={logo} alt="Logo" />
+        </Navbar.Brand>
+        <Navbar.Toggle aria-controls="basic-navbar-nav">
+          <span className="navbar-toggler-icon"></span>
+        </Navbar.Toggle>
+        <Navbar.Collapse id="basic-navbar-nav">
+          <Nav className="ms-auto align-items-lg-center">
+            <Nav.Link
+              as={NavLink}
+              to="/"
+              end
+              className={activeLink === 'home' ? 'active navbar-link' : 'navbar-link'}
+              onClick={() => handleNavSelection('home')}
+            >
+              Home
+            </Nav.Link>
+            <Nav.Link
+              as={HashLink}
+              to="/#skills"
+              className={activeLink === 'skills' ? 'active navbar-link' : 'navbar-link'}
+              onClick={() => handleNavSelection('skills')}
+            >
+              Skills
+            </Nav.Link>
+            {/* <Nav.Link
+              as={HashLink}
+              to="/#projects"
+              className={activeLink === 'projects' ? 'active navbar-link' : 'navbar-link'}
+              onClick={() => onUpdateActiveLink('projects')}
+            >
+              Projects
+            </Nav.Link> */}
+            <Nav.Link
+              as={NavLink}
+              to="/about-us"
+              className={activeLink === 'about-us' ? 'active navbar-link' : 'navbar-link'}
+              onClick={() => handleNavSelection('about-us')}
+            >
+              About Us
+            </Nav.Link>
+            <Nav.Link
+              as={NavLink}
+              to="/cybersecurity-awareness"
+              className={activeLink === 'cybersecurity-awareness' ? 'active navbar-link' : 'navbar-link'}
+              onClick={() => handleNavSelection('cybersecurity-awareness')}
+            >
+              Cyber Safety
+            </Nav.Link>
+            <Nav.Link
+              as={NavLink}
+              to="/contact-us"
+              className={activeLink === 'contact-us' ? 'active navbar-link' : 'navbar-link'}
+              onClick={() => handleNavSelection('contact-us')}
+            >
+              Contact Us
+            </Nav.Link>
+          </Nav>
+          <span className="navbar-text">
+            {/* <div className="social-icon">
+              <a href="mailto:rakshitabhatt04@gmail.com" aria-label="Email">
+                <img src={navIcon1} alt="" />
+              </a>
+              <a href="tel:+916350625391" aria-label="Call">
+                <img src={navIcon2} alt="" />
+              </a>
+              <NavLink to="/cybersecurity-awareness" aria-label="Cyber Safety">
+                <img src={navIcon3} alt="" />
+              </NavLink>
+            </div>
+            */}
+            <button
+              className="vvd"
+              onClick={() => {
+                navigate('/contact-us');
+                if (window.innerWidth < 992) {
+                  setExpanded(false);
+                }
+              }}
+            >
+              <span>Let’s Connect</span>
+            </button>
+          </span>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
   )
 }

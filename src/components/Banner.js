@@ -1,71 +1,93 @@
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import headerImg from "../assets/img/header-img.svg";
-import { ArrowRightCircle } from 'react-bootstrap-icons';
-import { useNavigate } from "react-router-dom";
-import 'animate.css';
-import TrackVisibility from 'react-on-screen';
+import { ArrowRightCircle, EnvelopePaper, Telephone } from 'react-bootstrap-icons';
+import { Link } from "react-router-dom";
 
 export const Banner = () => {
-  const [loopNum, setLoopNum] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [text, setText] = useState('');
-  const [delta, setDelta] = useState(300 - Math.random() * 100);
-  const period = 2000;
-  const navigate = useNavigate();
+  const phrases = [
+    "Frontend experiences with sharper structure",
+    "Security-first storytelling and clean UI systems",
+    "Responsive interfaces that feel intentional",
+  ];
 
-  const tick = useCallback(() => {
-    const toRotate = [ "Aspiring Software Developer", "Frontend Developer", "Problem Solver" ];
-    let i = loopNum % toRotate.length;
-    let fullText = toRotate[i];
-    let updatedText = isDeleting ? fullText.substring(0, text.length - 1) : fullText.substring(0, text.length + 1);
-
-    setText(updatedText);
-
-    if (isDeleting) {
-      setDelta(prevDelta => prevDelta / 2);
-    }
-
-    if (!isDeleting && updatedText === fullText) {
-      setIsDeleting(true);
-      setDelta(period);
-    } else if (isDeleting && updatedText === '') {
-      setIsDeleting(false);
-      setLoopNum(loopNum + 1);
-      setDelta(500);
-    }
-  }, [isDeleting, loopNum, text, period]);
+  const [activePhrase, setActivePhrase] = useState(0);
 
   useEffect(() => {
-    let ticker = setInterval(() => {
-      tick();
-    }, delta);
+    const ticker = setInterval(() => {
+      setActivePhrase((current) => (current + 1) % phrases.length);
+    }, 2400);
 
     return () => { clearInterval(ticker) };
-  }, [text, delta, tick]);
+  }, [phrases.length]);
 
   return (
-    <section className="banner" id="home">
+    <section className="banner banner-v2" id="home">
+      <div className="banner-bg banner-bg-left" aria-hidden="true" />
+      <div className="banner-bg banner-bg-right" aria-hidden="true" />
       <Container>
-        <Row className="align-items-center">
-          <Col xs={12} md={6} xl={7}>
-            <TrackVisibility>
-              {({ isVisible }) =>
-              <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
-                <span className="tagline">Welcome to my Portfolio</span>
-                <h1>{`Hi! I'm Rakshita`} <span className="txt-rotate" dataPeriod="1000" data-rotate='[ "Aspiring Software Developer", "Passionate Girl", "Problem Solver"]'><span className="wrap">{text}</span></span></h1>
-                  <p>Aspiring software developer who enjoys building responsive UIs, learning modern web development, and turning ideas into polished, user-friendly experiences.</p>
-                  <button onClick={() => navigate('/contact-us')}>Let’s Connect <ArrowRightCircle size={25} /></button>
-              </div>}
-            </TrackVisibility>
+        <Row className="align-items-center g-5">
+          <Col xs={12} lg={7}>
+            <div className="banner-copy">
+              <p className="tagline">Harsh Kumar • Digital Builder</p>
+              <h1>
+                Designing calm, bold web experiences that feel clear from the first scroll.
+              </h1>
+              <p className="hero-text">
+                I build modern interfaces with a focus on clarity, motion, and user trust. This
+                portfolio now blends a cleaner structure, stronger visuals, and updated content for
+                every major section.
+              </p>
+              <div className="hero-phrase">
+                <span className="hero-phrase-label">Current focus</span>
+                <span className="hero-phrase-value">{phrases[activePhrase]}</span>
+              </div>
+              <div className="hero-actions">
+                <Link className="btn btn-light btn-pill" to="/contact-us">
+                  Contact Harsh <ArrowRightCircle size={20} />
+                </Link>
+                <Link className="btn btn-outline-light btn-pill" to="/cybersecurity-awareness">
+                  Cyber Safety Guide
+                </Link>
+              </div>
+              <div className="hero-contacts">
+                <a href="mailto:harshk4866125@gmail.com">
+                  <EnvelopePaper size={16} /> harshk4866125@gmail.com
+                </a>
+                <a href="tel:9549415683">
+                  <Telephone size={16} /> 9549415683
+                </a>
+              </div>
+            </div>
           </Col>
-          <Col xs={12} md={6} xl={5}>
-            <TrackVisibility>
-              {({ isVisible }) =>
-                <div className={isVisible ? "animate__animated animate__zoomIn" : ""}>
-                  <img src={headerImg} alt="Header Img"/>
-                </div>}
-            </TrackVisibility>
+          <Col xs={12} lg={5}>
+            <div className="hero-panel">
+              <div className="hero-panel-card hero-panel-card-main">
+                <span className="panel-kicker">Portfolio refresh</span>
+                <h2>New look, new structure, same open route.</h2>
+                <p>
+                  The homepage now reads like a focused product landing page instead of a standard
+                  template.
+                </p>
+              </div>
+              <div className="hero-panel-grid">
+                <div className="hero-mini-card">
+                  <span>01</span>
+                  <p>Cleaner hierarchy</p>
+                </div>
+                <div className="hero-mini-card">
+                  <span>02</span>
+                  <p>Smarter motion</p>
+                </div>
+                <div className="hero-mini-card">
+                  <span>03</span>
+                  <p>Updated identity</p>
+                </div>
+                <div className="hero-mini-card">
+                  <span>04</span>
+                  <p>Safer cyber copy</p>
+                </div>
+              </div>
+            </div>
           </Col>
         </Row>
       </Container>

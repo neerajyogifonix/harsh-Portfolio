@@ -1,64 +1,42 @@
-import React from 'react';
-import Carousel from 'react-multi-carousel';
-import 'react-multi-carousel/lib/styles.css';
-import meter1 from "../assets/img/meter1.svg";
-import meter2 from "../assets/img/meter2.svg";
-import meter3 from "../assets/img/meter3.svg";
+import { Container, Row, Col } from "react-bootstrap";
+import { CodeSlash, Display, Braces, ShieldCheck, Diagram3, VectorPen } from "react-bootstrap-icons";
 
 export const Skills = () => {
-  const responsive = {
-    superLargeDesktop: {
-      breakpoint: { max: 4000, min: 3000 },
-      items: 5
-    },
-    desktop: {
-      breakpoint: { max: 3000, min: 1024 },
-      items: 3
-    },
-    tablet: {
-      breakpoint: { max: 1024, min: 464 },
-      items: 2
-    },
-    mobile: {
-      breakpoint: { max: 464, min: 0 },
-      items: 1
-    }
-  };
+  const skills = [
+    { icon: Display, title: "Frontend systems", text: "Reusable components, layout logic, and polished UI flow." },
+    { icon: Braces, title: "JavaScript", text: "Interactive behavior, state handling, and small app logic." },
+    { icon: CodeSlash, title: "HTML + CSS", text: "Responsive structure, spacing, contrast, and visual rhythm." },
+    { icon: Diagram3, title: "React", text: "Component-driven builds with route-aware page structure." },
+    { icon: ShieldCheck, title: "Cyber basics", text: "Safer browsing, phishing awareness, and privacy habits." },
+    { icon: VectorPen, title: "Design polish", text: "Typography, spacing, and motion that support the content." },
+  ];
 
   return (
-    <section className="skill" id="skills">
-      <div className="container">
-        <div className="row">
-          <div className="col-12">
-            <div className="skill-bx wow zoomIn">
-              <h2>Skills</h2>
-              <p>Core skills I’m focusing on: HTML, CSS, JavaScript, Python, and SQL.</p>
-              <Carousel responsive={responsive} infinite={true} className="owl-carousel owl-theme skill-slider">
-                <div className="item skill-item">
-                  <img src={meter1} alt="HTML skill level" />
-                  <h5>HTML</h5>
+    <section className="skills section-shell" id="skills">
+      <Container>
+        <Row className="align-items-end section-heading-row g-3">
+          <Col lg={8}>
+            <p className="section-kicker">Capabilities</p>
+            <h2>Practical skills, presented as a system instead of a carousel.</h2>
+          </Col>
+        </Row>
+        <Row className="g-4 mt-2">
+          {skills.map((skill) => {
+            const Icon = skill.icon;
+            return (
+              <Col key={skill.title} xs={12} sm={6} lg={4}>
+                <div className="surface skill-card">
+                  <div className="skill-icon">
+                    <Icon size={22} />
+                  </div>
+                  <h3>{skill.title}</h3>
+                  <p>{skill.text}</p>
                 </div>
-                <div className="item skill-item">
-                  <img src={meter2} alt="CSS skill level" />
-                  <h5>CSS</h5>
-                </div>
-                <div className="item skill-item">
-                  <img src={meter3} alt="JavaScript skill level" />
-                  <h5>JavaScript</h5>
-                </div>
-                <div className="item skill-item">
-                  <img src={meter1} alt="Python skill level" />
-                  <h5>Python</h5>
-                </div>
-                <div className="item skill-item">
-                  <img src={meter2} alt="SQL skill level" />
-                  <h5>SQL</h5>
-                </div>
-              </Carousel>
-            </div>
-          </div>
-        </div>
-      </div>
+              </Col>
+            );
+          })}
+        </Row>
+      </Container>
     </section>
   );
 };

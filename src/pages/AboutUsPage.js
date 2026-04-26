@@ -1,5 +1,4 @@
 import { Container, Row, Col } from "react-bootstrap";
-import { HashLink } from "react-router-hash-link";
 import { Link } from "react-router-dom";
 import { FocusAreas } from "../components/FocusAreas";
 
@@ -11,15 +10,15 @@ export default function AboutUsPage() {
           <Row className="align-items-center">
             <Col lg={9}>
               <p className="page-kicker">About</p>
-              <h1>About Rakshita Bhatt</h1>
+              <h1>About Harsh Kumar</h1>
               <p className="page-subtitle">
-                Aspiring Software Developer focused on building clean, responsive, and user-friendly
-                web experiences.
+                A redesigned portfolio identity built around stronger contrast, cleaner spacing,
+                and more deliberate storytelling.
               </p>
               <div className="page-hero-actions">
-                <HashLink className="btn btn-outline-light" to="/#projects">
-                  View Projects
-                </HashLink>
+                <Link className="btn btn-outline-light" to="/#skills">
+                  View skills
+                </Link>
                 <Link className="btn btn-light" to="/contact-us">
                   Contact
                 </Link>
@@ -34,11 +33,11 @@ export default function AboutUsPage() {
           <Row className="g-4">
             <Col md={6}>
               <div className="glass-card">
-                <h2 className="h4">What I’m focused on</h2>
+                <h2 className="h4">What this site now focuses on</h2>
                 <ul className="bullets">
-                  <li>Responsive UI development with HTML, CSS, JavaScript, and React</li>
-                  <li>Strengthening fundamentals in Python and SQL</li>
-                  <li>Writing clean, maintainable code and improving daily</li>
+                  <li>Sharper visual identity with a different color and spacing system</li>
+                  <li>Clearer section hierarchy and a more confident page composition</li>
+                  <li>Updated personal details and refreshed contact pathways</li>
                 </ul>
               </div>
             </Col>
@@ -46,9 +45,9 @@ export default function AboutUsPage() {
               <div className="glass-card">
                 <h2 className="h4">How I like to work</h2>
                 <ul className="bullets">
-                  <li>Start with clarity: goals, scope, and user flows</li>
-                  <li>Build mobile-first layouts that scale smoothly</li>
-                  <li>Iterate with feedback and polish the details</li>
+                  <li>Start with one strong concept and build the system around it</li>
+                  <li>Prefer readable motion over noisy animation</li>
+                  <li>Keep the layout easy to scan on small and large screens</li>
                 </ul>
               </div>
             </Col>
@@ -66,11 +65,11 @@ export default function AboutUsPage() {
                   <span className="pill">HTML</span>
                   <span className="pill">CSS</span>
                   <span className="pill">JavaScript</span>
-                  <span className="pill">Python</span>
-                  <span className="pill">SQL</span>
+                  <span className="pill">React</span>
+                  <span className="pill">Cyber hygiene</span>
                 </div>
                 <p className="muted mt-3">
-                  I’m continuously learning and building projects to strengthen these skills.
+                  The portfolio now uses these skills as the visual backbone, not just as a list.
                 </p>
               </div>
             </Col>
@@ -79,14 +78,14 @@ export default function AboutUsPage() {
                 <h2 className="h4">Contact</h2>
                 <div className="contact-row">
                   <span className="contact-label">Email</span>
-                  <a className="contact-value" href="mailto:rakshitabhatt04@gmail.com">
-                    rakshitabhatt04@gmail.com
+                  <a className="contact-value" href="mailto:harshk4866125@gmail.com">
+                    harshk4866125@gmail.com
                   </a>
                 </div>
                 <div className="contact-row">
                   <span className="contact-label">Mobile</span>
-                  <a className="contact-value" href="tel:+916350625391">
-                    +91 63506 25391
+                  <a className="contact-value" href="tel:9549415683">
+                    9549415683
                   </a>
                 </div>
                 <Link className="btn btn-light w-100 mt-3" to="/contact-us">

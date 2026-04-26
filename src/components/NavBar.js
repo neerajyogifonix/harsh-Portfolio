@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import { HashLink } from 'react-router-hash-link';
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import logo from '../assets/img/logo.svg';
+import { EnvelopePaper, Telephone } from "react-bootstrap-icons";
 
 export const NavBar = () => {
 
@@ -63,7 +63,11 @@ export const NavBar = () => {
     >
       <Container>
         <Navbar.Brand as={NavLink} to="/" end>
-          <img src={logo} alt="Logo" />
+          <span className="brand-mark">HK</span>
+          <span className="brand-copy">
+            <strong>Harsh Kumar</strong>
+            <small>Frontend design • cyber awareness</small>
+          </span>
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav">
           <span className="navbar-toggler-icon"></span>
@@ -101,7 +105,7 @@ export const NavBar = () => {
               className={activeLink === 'about-us' ? 'active navbar-link' : 'navbar-link'}
               onClick={() => handleNavSelection('about-us')}
             >
-              About Us
+              About
             </Nav.Link>
             <Nav.Link
               as={NavLink}
@@ -117,22 +121,18 @@ export const NavBar = () => {
               className={activeLink === 'contact-us' ? 'active navbar-link' : 'navbar-link'}
               onClick={() => handleNavSelection('contact-us')}
             >
-              Contact Us
+              Contact
             </Nav.Link>
           </Nav>
-          <span className="navbar-text">
-            {/* <div className="social-icon">
-              <a href="mailto:rakshitabhatt04@gmail.com" aria-label="Email">
-                <img src={navIcon1} alt="" />
+          {/* <span className="navbar-text">
+            <div className="social-icon">
+              <a href="mailto:harshk4866125@gmail.com" aria-label="Email">
+                <EnvelopePaper size={16} />
               </a>
-              <a href="tel:+916350625391" aria-label="Call">
-                <img src={navIcon2} alt="" />
+              <a href="tel:9549415683" aria-label="Call">
+                <Telephone size={16} />
               </a>
-              <NavLink to="/cybersecurity-awareness" aria-label="Cyber Safety">
-                <img src={navIcon3} alt="" />
-              </NavLink>
             </div>
-            */}
             <button
               className="vvd"
               onClick={() => {
@@ -144,7 +144,7 @@ export const NavBar = () => {
             >
               <span>Let’s Connect</span>
             </button>
-          </span>
+          </span> */}
         </Navbar.Collapse>
       </Container>
     </Navbar>

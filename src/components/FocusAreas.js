@@ -1,50 +1,54 @@
 import { Container, Row, Col } from "react-bootstrap";
 import {
   CodeSlash,
-  Phone,
   Database,
   Terminal,
   ShieldLock,
+  Palette,
+  Cursor,
 } from "react-bootstrap-icons";
 
 const items = [
   {
-    icon: CodeSlash,
-    title: "Frontend Development",
-    desc: "Building modern UIs with HTML, CSS, JavaScript, and React.",
+    icon: Cursor,
+    title: "UI direction",
+    desc: "Intentional layouts, bold spacing, and a cleaner first impression.",
   },
   {
-    icon: Phone,
-    title: "Responsive Design",
-    desc: "Mobile-first layouts that look great on every screen size.",
+    icon: Palette,
+    title: "Visual identity",
+    desc: "A refreshed color system that makes the site feel new at a glance.",
   },
   {
     icon: Terminal,
-    title: "Python Basics",
-    desc: "Learning Python for scripting, logic, and problem-solving.",
+    title: "Motion cleanup",
+    desc: "Simpler animation patterns that are less fragile and easier to read.",
   },
   {
     icon: Database,
-    title: "SQL & Databases",
-    desc: "Practicing queries, schema design, and data fundamentals.",
+    title: "Content structure",
+    desc: "Section ordering that feels closer to a modern portfolio homepage.",
   },
   {
     icon: ShieldLock,
-    title: "Cyber Safety",
-    desc: "Promoting safe online habits and scam awareness.",
+    title: "Cyber safety",
+    desc: "Better awareness content with practical habits and cleaner framing.",
+  },
+  {
+    icon: CodeSlash,
+    title: "Scalable sections",
+    desc: "Reusable cards and panels that can grow with future updates.",
   },
 ];
 
 export const FocusAreas = () => {
   return (
-    <section className="focus" id="focus">
+    <section className="focus section-shell" id="focus">
       <Container>
-        <Row className="align-items-end mb-4">
+        <Row className="align-items-end section-heading-row g-3 mb-3">
           <Col lg={8}>
-            <h2>What I Do</h2>
-            <p className="section-subtitle">
-              A quick look at the areas I enjoy working on and improving.
-            </p>
+            <p className="section-kicker">Focus areas</p>
+            <h2>What this redesign is trying to say.</h2>
           </Col>
         </Row>
         <Row className="g-4">
@@ -52,12 +56,12 @@ export const FocusAreas = () => {
             const Icon = item.icon;
             return (
               <Col key={item.title} xs={12} sm={6} lg={4}>
-                <div className="glass-card focus-card">
+                <div className="surface focus-card">
                   <div className="focus-icon" aria-hidden="true">
                     <Icon size={26} />
                   </div>
                   <h3 className="h5">{item.title}</h3>
-                  <p className="muted">{item.desc}</p>
+                  <p>{item.desc}</p>
                 </div>
               </Col>
             );

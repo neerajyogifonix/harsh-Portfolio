@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import { HashLink } from 'react-router-hash-link';
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { EnvelopePaper, Telephone } from "react-bootstrap-icons";
+import { NavLink, useLocation } from "react-router-dom";
 
 export const NavBar = () => {
 
@@ -10,7 +9,6 @@ export const NavBar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => {
